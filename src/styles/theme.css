@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root{
+  --bg: #fdf8f5;
+  --box: #ffffff;
+  --text: #1f1b16;
+  --text2: #9a8c83;
+  --line: #f0e6e0;
+  --pink: #e8909a;
+  --pink2: #d16e7a;
+}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: Vazirmatn, sans-serif;
+  direction: rtl;
+  margin: 0;
+}
+
+.box{
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.btn{
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.btn:hover{ background: var(--pink2); }
+
+.input{
+  background: var(--box);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+}
