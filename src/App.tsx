@@ -13,6 +13,7 @@ import Contact from './pages/Contact';
 import Service from './pages/Service';
 import NotFound from './pages/NotFound';
 import './styles/theme.css'
+import Details from './pages/Details';
 export default function App() {
   return (
     <>
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/service" element={<Service />} />
+          <Route path="/product/:id" element={<Details />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<Navigate to="/404" />} />
         </Routes>

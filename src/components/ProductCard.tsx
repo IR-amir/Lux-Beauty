@@ -6,7 +6,7 @@ import type { Product } from '../types';
 import type { RootState } from '../app/store';
 import { add } from '../app/cartSlice';
 import { toggle } from '../app/favSlice';
-
+import { Link } from 'react-router-dom';
 function ProductCard({ data }: { data: Product }) {
   const user = useSelector((s: RootState) => s.user.user);
   const favs = useSelector((s: RootState) => s.fav.list);
@@ -35,7 +35,9 @@ function ProductCard({ data }: { data: Product }) {
             {data.Discount.percentage}% تخفیف
           </span>
         )}
-        <img src={data.Src} alt={data.Name} loading="lazy" className="w-full h-full object-cover" />
+        <Link to={`/product/${data.id}`}>
+          <img src={data.Src} alt={data.Name} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        </Link>
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
           <button onClick={like} className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow">
             <FiHeart color={liked ? '#e91e63' : '#333'} />
@@ -45,8 +47,11 @@ function ProductCard({ data }: { data: Product }) {
           </button>
         </div>
       </div>
+
       <div className="p-5 flex flex-col min-h-[240px]">
-        <div className="text-sm font-bold text-(--primary) mb-2">{data.Name}</div>
+        <Link to={`/product/${data.id}`} className="hover:text-(--primary) transition">
+          <div className="text-sm font-bold text-(--primary) mb-2">{data.Name}</div>
+        </Link>
         <div className="flex items-center gap-1 text-yellow-500 mb-2">
           {Array.from({ length: data.Star || 0 }).map((_, i) => <FiStar key={i} size={14} />)}
         </div>
