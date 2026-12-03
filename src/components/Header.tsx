@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { FiSearch, FiShoppingBag, FiHeart, FiUser, FiMenu, FiX, FiPhone, FiMail } from 'react-icons/fi';
 import type { RootState } from '../app/store';
 import { logout } from '../app/userSlice';
-import { getShopData } from '../api/client';
-import type { Product } from '../types';
+import { getShopData } from '../api/Client';
+import type { Product } from '../Types';
 
 const links = [
   { name: 'صفحه اصلی', to: '/' },
@@ -31,7 +31,7 @@ export default function Header() {
   const [all, setAll] = useState<Product[]>([]);
 
   useEffect(() => {
-    getShopData().then(d => setAll(d.Products || [])).catch(() => {});
+    getShopData().then(d => setAll(d.Products || [])).catch(() => { });
   }, []);
 
   const list = useMemo(() => {
@@ -56,11 +56,17 @@ export default function Header() {
           <div className="flex items-center gap-3">
             {user ? (
               <>
-                <button onClick={out} className="font-bold">خروج</button>
-                <Link to="/fav" className="flex items-center gap-1"><FiHeart /> علاقه‌مندی‌ها</Link>
+                <button onClick={out} className="font-bold hover:text-(--primary) transition">خروج</button>
+                <Link to="/fav" className="flex items-center gap-1 hover:text-(--primary) transition">
+                  علاقه‌مندی‌ها
+                </Link>
               </>
             ) : (
-              <Link to="/login" className="flex items-center gap-1"><FiUser /> ورود / ثبت‌نام</Link>
+              <div className="flex items-center gap-1 font-bold">
+                <Link to="/login" className="hover:text-(--primary) transition">ورود</Link>
+                <span>/</span>
+                <Link to="/signup" className="hover:text-(--primary) transition">ثبت‌نام</Link>
+              </div>
             )}
           </div>
         </div>
@@ -68,10 +74,15 @@ export default function Header() {
 
       <header className="bg-white shadow-sm sticky top-0 z-50">
         <div className="max-w-[1200px] mx-auto px-4 py-4 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 font-black text-xl text-(--primary)">لوکس‌بیوتی</Link>
+          <Link to="/" className="flex items-center gap-2">
+            <span className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, var(--primary), var(--secondary))' }}>
+              <img src="/Data/img/Logo/Logo.png" alt="لوکس‌بیوتی" className="w-full h-full object-contain" />
+            </span>
+            <h1 className="font-black text-2xl md:text-3xl text-(--primary)">لوکس‌بیوتی</h1>
+          </Link>
           <div className="relative hidden md:block w-[320px]">
             <input
-              className="w-full border rounded-full px-5 py-2.5 text-sm border-(--line)"
+              className="w-full rounded-full px-5 py-2.5 text-sm bg-white border-1 focus:border-(--primary) outline-none focus:shadow-[0_0_0_4px_rgba(233,30,99,.15)] placeholder:text-(--text2)"
               placeholder="جستجوی محصولات..."
               value={query}
               onChange={e => { setQuery(e.target.value); setShow(true); }}
