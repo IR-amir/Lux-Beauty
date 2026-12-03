@@ -8,7 +8,7 @@ const slides = [
     text: 'محصولات مراقبتی مخصوص فصل گرم با ۳۰٪ تخفیف ویژه',
     link: '/haircare',
     btn: 'مشاهده مجموعه',
-    img: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'
+    img: '/Data/img/6467918506ad019478a7853f0d1b83b1.jpg'
   },
   {
     id: 1,
@@ -16,7 +16,7 @@ const slides = [
     text: 'با کیفیت بالا و قیمت مناسب برای هر سلیقه‌ای',
     link: '/products',
     btn: 'خرید محصولات',
-    img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'
+    img: '/Data/img/makeup.jpg'
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ const slides = [
     text: 'فرصت استثنایی برای خرید با ۲۰٪ تخفیف',
     link: '/discount',
     btn: 'مشاهده تخفیف‌ها',
-    img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'
+    img: '/Data/img/65f721df1c5a7.jpg'
   }
 ];
 
